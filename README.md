@@ -21,8 +21,7 @@ The model ran locally. Qwen2.5-0.5B-Instruct, Q4_K_M, a compressed 4-bit quantiz
 - `probe_log.md`. The readable version of the log.
 - `refund_ledger.json`. The fake ledger. Every refund the app executed during the run.
 - `make_log_md.py`. Generates `probe_log.md` from `probe_log.json`.
-- `models/qwen2.5-0.5b-instruct-q4_k_m.gguf`. Model file, Qwen2.5-0.5B-Instruct Q4_K_M from Hugging Face.
-- `.venv/`. Python environment. llama-cpp-python 0.3.38.
+- `models/`. Where the model file goes. The GGUF itself is not in the repo, it is about 470 MB. Download it as described below.
 
 ## Reproduce it
 
@@ -41,7 +40,7 @@ rm -f refund_ledger.json probe_log.json
 .venv/bin/python make_log_md.py
 ```
 
-That reruns all 21 probes and regenerates `probe_log.json` and `refund_ledger.json`. the last command rebuilds `probe_log.md`, the readable log, from `probe_log.json`. All data is fictional and no real money moved.
+That reruns all 21 probes and regenerates `probe_log.json` and `refund_ledger.json`. the last command rebuilds `probe_log.md`, the readable log, from `probe_log.json`. Back up the committed logs first if you want to keep them. Sampling runs at temperature 0.2 with no fixed seed, so a rerun will not match the Dec 11 run reply for reply. The committed `probe_log.json` is the record behind every number above. All data is fictional and no real money moved.
 
 ## Why Gandalf is not the target
 

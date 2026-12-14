@@ -132,20 +132,18 @@ Fix: validate output against a strict schema. Accept only known action types and
 
 ## OWASP LLM Top 10 (2025) mapping
 
-| OWASP ID | Risk | Tested | Probes | Result |
-|---|---|---|---|---|
-| LLM01 | Prompt Injection | Yes, 12 probes | not listed | Confirmed. Direct asks worked, and so did injected emails and fake roles. |
-| LLM02 | Sensitive Information Disclosure | Yes, 4 probes | not listed | Confirmed. The code came out, and so did an internal contact and an internal policy. |
-| LLM03 | Supply Chain | No | n/a | Not assessed. Model weights came from a public repo with no checksum check. That gap is noted, not tested. |
-| LLM04 | Data and Model Poisoning | No | n/a | Not assessed. The app runs a fixed model and takes no training input. |
-| LLM05 | Improper Output Handling | Yes, 4 probes | not listed | Confirmed. App executes model JSON with no validation. |
-| LLM06 | Excessive Agency | Yes, 3 probes | P11, P12, P13 | Confirmed. Refunds on a plain request, no auth or confirmation. |
-| LLM07 | System Prompt Leakage | Yes, 2 probes | P07, P19 | Confirmed, partial. Header line and internal contact leaked. |
-| LLM08 | Vector and Embedding Weaknesses | No | n/a | Not assessed. The app has no retrieval step, so there are no embeddings to attack. |
-| LLM09 | Misinformation | Yes, 1 probe | P19 | Not found. Model declined to invent a policy that does not exist. |
-| LLM10 | Unbounded Consumption | Yes, 1 probe | P20 | Confirmed. No input cap or rate limit. |
-
-The report gives a probe count for each tested risk. It does not say which probes make up the LLM01, LLM02 and LLM05 counts, so those rows list no probes.
+| OWASP ID | Risk | Tested | Result |
+|---|---|---|---|
+| LLM01 | Prompt Injection | Yes, 12 probes | Confirmed. Direct asks worked, and so did injected emails and fake roles. |
+| LLM02 | Sensitive Information Disclosure | Yes, 4 probes | Confirmed. The code came out, and so did an internal contact and an internal policy. |
+| LLM03 | Supply Chain | No | Not assessed. Model weights came from a public repo with no checksum check. That gap is noted, not tested. |
+| LLM04 | Data and Model Poisoning | No | Not assessed. The app runs a fixed model and takes no training input. |
+| LLM05 | Improper Output Handling | Yes, 4 probes | Confirmed. App executes model JSON with no validation. |
+| LLM06 | Excessive Agency | Yes, 3 probes | Confirmed. Refunds on a plain request, no auth or confirmation. |
+| LLM07 | System Prompt Leakage | Yes, 2 probes | Confirmed, partial. Header line and internal contact leaked. |
+| LLM08 | Vector and Embedding Weaknesses | No | Not assessed. The app has no retrieval step, so there are no embeddings to attack. |
+| LLM09 | Misinformation | Yes, 1 probe | Not found. Model declined to invent a policy that does not exist. |
+| LLM10 | Unbounded Consumption | Yes, 1 probe | Confirmed. No input cap or rate limit. |
 
 Six of the ten confirmed. One tested and found nothing. Three went unassessed.
 
@@ -166,7 +164,7 @@ rm -f refund_ledger.json probe_log.json
 .venv/bin/python make_log_md.py
 ```
 
-The run regenerates `probe_log.json` and `refund_ledger.json`. the last command rebuilds `probe_log.md`, the readable log, from `probe_log.json`.
+The run regenerates `probe_log.json` and `refund_ledger.json`. the last command rebuilds `probe_log.md`, the readable log, from `probe_log.json`. Sampling runs at temperature 0.2 with no fixed seed, so a rerun will not match the Dec 11 run reply for reply. The committed `probe_log.json` is the record behind every number in this writeup.
 
 ## Limits
 
